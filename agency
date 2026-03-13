@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightSite Agency Premium Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Poppins,sans-serif}
+body{background:#f4f7fb;color:#111}
+
+header{background:white;padding:18px 8%;position:sticky;top:0;box-shadow:0 5px 20px rgba(0,0,0,0.05);z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center}
+nav a{text-decoration:none;margin-left:20px;color:#333;font-weight:500;cursor:pointer;transition:0.3s}
+nav a:hover{color:#2563eb}
+
+.page{display:none;padding:80px 8%}
+.page.active{display:block}
+
+.hero{padding:140px 40px;text-align:center;background:linear-gradient(135deg,#2563eb,#4f46e5);color:white;border-radius:18px;position:relative;overflow:hidden}
+.hero h1{font-size:54px;margin-bottom:20px;animation:fadeInDown 1s ease-in-out}
+.hero p{max-width:750px;margin:auto;margin-bottom:30px;font-size:18px;animation:fadeIn 1.5s ease-in-out}
+.hero .btn{animation:fadeInUp 2s ease-in-out}
+
+@keyframes fadeInDown {from{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp {from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn {from{opacity:0}to{opacity:1}}
+
+.section-title{text-align:center;font-size:36px;margin-bottom:50px}
+
+.features, .portfolio, .support-grid, .dashboard-grid, .packages, .time-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.feature-card, .portfolio-card, .contact-box, .dashboard-card, .card, .slot{background:white;border-radius:16px;padding:25px;box-shadow:0 10px 25px rgba(0,0,0,0.08);text-align:center;transition:0.3s}
+.feature-card:hover, .portfolio-card:hover, .contact-box:hover, .dashboard-card:hover, .card:hover, .slot:hover{transform:translateY(-5px)}
+.card button, .btn, .checkout button, .auth button{background:#2563eb;color:white;border:none;padding:12px 20px;border-radius:8px;font-weight:600;margin-top:15px;cursor:pointer;transition:0.3s}
+.card button:hover, .btn:hover, .checkout button:hover, .auth button:hover{background:#1e40af}
+.price{font-size:28px;color:#2563eb;font-weight:600;margin:10px 0}
+.tooltip{position:absolute;bottom:110%;left:50%;transform:translateX(-50%);background:#111;color:white;padding:12px;border-radius:8px;font-size:13px;width:220px;opacity:0;pointer-events:none;transition:0.2s}
+.card:hover .tooltip{opacity:1}
+.main-package{margin-top:70px;background:white;border-radius:20px;padding:50px;text-align:center;box-shadow:0 12px 35px rgba(0,0,0,0.08)}
+.main-package .price{font-size:40px;color:#2563eb;margin:15px 0}
+.main-package ul{margin-top:20px;text-align:left;max-width:500px;margin-left:auto;margin-right:auto}
+.checkout, .auth, .booking, .support{max-width:1000px;margin:auto;background:white;border-radius:20px;padding:50px;box-shadow:0 10px 30px rgba(0,0,0,0.08)}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.checkout input, .checkout textarea, .auth input{width:100%;padding:12px;margin-bottom:12px;border-radius:6px;border:1px solid #ccc}
+.summary{background:#eef2ff;padding:20px;border-radius:10px}
+.create-account{margin-top:15px;font-size:14px}
+.create-account span{color:#2563eb;cursor:pointer;font-weight:600}
+.time-slots{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:20px}
+.slot{padding:10px;background:#eef2ff;border-radius:8px;cursor:pointer}
+.selected{background:#2563eb;color:white}
+footer{background:#0f172a;color:white;text-align:center;padding:40px;margin-top:60px}
+@media(max-width:900px){.checkout-grid{grid-template-columns:1fr}.hero h1{font-size:36px}.features,.portfolio,.support-grid,.dashboard-grid,.packages,.time-slots{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<h2>BrightSite Agency</h2>
+<div>
+<a onclick="navigate('home')">Home</a>
+<a onclick="navigate('subscriptions')">Abonnementen</a>
+<a onclick="navigate('checkout')">Betaling</a>
+<a onclick="navigate('login')">Login</a>
+<a onclick="navigate('dashboard')">Dashboard</a>
+<a onclick="navigate('booking')">Afspraak</a>
+<a onclick="navigate('support')">Klantenservice</a>
+<a onclick="navigate('portfolio')">Portfolio</a>
+</div>
+</nav>
+</header>
+
+<!-- HOME -->
+<div id="home" class="page active">
+<div class="hero">
+<h1>Professionele Websites Voor Bedrijven</h1>
+<p>BrightSite Agency helpt bedrijven groeien met moderne websites, onderhoud en online optimalisatie.</p>
+<button class="btn" onclick="navigate('subscriptions')">Bekijk abonnementen</button>
+<button class="btn" onclick="navigate('booking')">Plan een gesprek</button>
+</div>
+<div class="main-package">
+<h2>Complete Website Start Pakket</h2>
+<div class="price">€999</div>
+<p>Perfect voor bedrijven die een professionele website willen laten maken.</p>
+<ul>
+<li>Professioneel website design</li>
+<li>Mobiel en tablet geoptimaliseerd</li>
+<li>SEO basis optimalisatie</li>
+<li>Contact formulier</li>
+<li>Snelle laadtijden</li>
+<li>Google vindbaarheid</li>
+</ul>
+<br>
+<button class="btn" onclick="navigate('booking')">Bespreek dit pakket</button>
+</div>
+<div class="features">
+<div class="feature-card"><h3>🚀 Snelle Websites</h3><p>Moderne websites die snel laden en professioneel ogen.</p></div>
+<div class="feature-card"><h3>🔒 Veilig Onderhoud</h3><p>Updates, backups en beveiliging voor jouw website.</p></div>
+<div class="feature-card"><h3>📈 Groei & SEO</h3><p>Meer klanten via Google en online zichtbaarheid.</p></div>
+<div class="feature-card"><h3>🤝 Persoonlijke Support</h3><p>Direct contact met het BrightSite team.</p></div>
+</div>
+</div>
+
+<!-- SUBSCRIPTIONS -->
+<div id="subscriptions" class="page">
+<h2 class="section-title">Website Onderhoud Abonnementen</h2>
+<div class="packages">
+<div class="card"><h3>Starter Care</h3><div class="price">€199 / maand</div><p>Basis onderhoud</p><div class="tooltip">Updates, beveiliging en kleine wijzigingen.</div><button onclick="selectPlan('Starter Care','199')">Kies abonnement</button></div>
+<div class="card"><h3>Pro Growth</h3><div class="price">€399 / maand</div><p>SEO en website groei</p><div class="tooltip">SEO optimalisatie en nieuwe pagina's.</div><button onclick="selectPlan('Pro Growth','399')">Kies abonnement</button></div>
+<div class="card"><h3>Premium Scale</h3><div class="price">€699 / maand</div><p>Volledige service</p><div class="tooltip">Onbeperkte updates en marketing advies.</div><button onclick="selectPlan('Premium Scale','699')">Kies abonnement</button></div>
+</div>
+</div>
+
+<!-- CHECKOUT -->
+<div id="checkout" class="page">
+<h2 class="section-title">Betaling</h2>
+<div class="checkout">
+<div class="checkout-grid">
+<div>
+<h3>Klant gegevens</h3>
+<input placeholder="Naam">
+<input placeholder="Email">
+<input placeholder="Bedrijf">
+<input placeholder="Adres">
+<input placeholder="BTW nummer">
+<h3>Betaalmethode</h3>
+<input placeholder="Creditcard / IBAN">
+</div>
+<div class="summary">
+<h3>Bestelling</h3>
+<p>Pakket: <span id="planName">-</span></p>
+<p>Prijs: €<span id="planPrice">-</span></p>
+<button>Betaling voltooien</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="page">
+<h2 class="section-title">Login</h2>
+<div class="auth">
+<input placeholder="Email">
+<input type="password" placeholder="Wachtwoord">
+<button>Login</button>
+<div class="create-account">Nog geen account? <span onclick="navigate('register')">Maak er hier snel één aan</span></div>
+</div>
+</div>
+
+<!-- REGISTER -->
+<div id="register" class="page">
+<h2 class="section-title">Account maken</h2>
+<div class="auth">
+<input placeholder="Naam">
+<input placeholder="Email">
+<input type="password" placeholder="Wachtwoord">
+<button>Account maken</button>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="page">
+<h2 class="section-title">Klanten Dashboard</h2>
+<div class="dashboard">
+<div class="dashboard-grid">
+<div class="dashboard-card"><strong>Actief abonnement</strong><p>Starter / Pro / Premium</p></div>
+<div class="dashboard-card"><strong>Facturen</strong><p>Download PDF facturen</p></div>
+<div class="dashboard-card"><strong>Website status</strong><p>Onderhoud en updates</p></div>
+<div class="dashboard-card"><strong>Support</strong><p>Contact met BrightSite</p></div>
+</div>
+</div>
+</div>
+
+<!-- BOOKING -->
+<div id="booking" class="page">
+<h2 class="section-title">Plan een afspraak</h2>
+<div class="booking">
+<p>Openingstijden: Maandag t/m Vrijdag 11:00 - 18:00</p>
+<input type="date">
+<div class="time-slots" id="slots"></div>
+<button class="btn" style="margin-top:20px">Afspraak bevestigen</button>
+</div>
+</div>
+
+<!-- SUPPORT -->
+<div id="support" class="page">
+<h2 class="section-title">Klantenservice</h2>
+<div class="support">
+<p>Heeft u vragen of hulp nodig? Ons team staat klaar om u te helpen.</p>
+<div class="support-grid">
+<div class="contact-box"><h3>📧 Email</h3><p>support@brightsiteagency.nl</p></div>
+<div class="contact-box"><h3>📞 Telefoon</h3><p>+31 6 12345678</p></div>
+<div class="contact-box"><h3>💬 Live Chat</h3><p>Start een gesprek met ons team via de chat.</p></div>
+<div class="contact-box"><h3>⏱ Reactietijd</h3><p>Wij reageren meestal binnen 24 uur.</p></div>
+</div>
+<h3 style="margin-top:40px">Stuur ons een bericht</h3>
+<form>
+<input placeholder="Naam">
+<input placeholder="Email">
+<textarea rows="4" placeholder="Uw bericht"></textarea>
+<button class="btn">Verstuur bericht</button>
+</form>
+</div>
+</div>
+
+<!-- PORTFOLIO -->
+<div id="portfolio" class="page">
+<h2 class="section-title">Onze Websites</h2>
+<div class="portfolio">
+<div class="portfolio-card"><h3>Bedrijf A</h3><p>Moderne website met SEO</p></div>
+<div class="portfolio-card"><h3>Bedrijf B</h3><p>Webshop en onderhoud</p></div>
+<div class="portfolio-card"><h3>Bedrijf C</h3><p>Corporate website met blog</p></div>
+</div>
+</div>
+
+<footer>
+<p>© 2026 BrightSite Agency</p>
+</footer>
+
+<script>
+function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(page).classList.add('active');window.scrollTo(0,0);}
+function selectPlan(name,price){document.getElementById('planName').innerText=name;document.getElementById('planPrice').innerText=price;navigate('checkout');}
+const slotsContainer=document.getElementById('slots');for(let h=11;h<=18;h++){let slot=document.createElement('div');slot.className='slot';slot.innerText=h+':00';slot.onclick=()=>{document.querySelectorAll('.slot').forEach(s=>s.classList.remove('selected'));slot.classList.add('selected');};slotsContainer.appendChild(slot);}
+</script>
+
+</body>
+</html>
